@@ -1,0 +1,32 @@
+openapi: 3.0.1
+info:
+  title: App Registration Credential Expiry API
+  version: 1.0.0
+paths:
+  /get-latest-credential-expiry:
+    post:
+      summary: Get latest credential expiry for an app registration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                app_registration_name:
+                  type: string
+                  description: The display name of the app registration
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  credential_type:
+                    type: string
+                  key_id:
+                    type: string
+                  expiry_date:
+                    type: string
